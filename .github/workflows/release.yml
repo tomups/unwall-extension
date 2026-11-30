@@ -1,0 +1,37 @@
+name: Release extension
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+concurrency: release-${{ github.ref }}
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      ARCHIVE_NAME: open-in-unwall-app-${{ github.ref_name }}.zip
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Package extension
+        run: |
+          version=$(jq -er '.version' manifest.json)
+          if [[ "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "::error::Tag $GITHUB_REF_NAME must match manifest version v$version."
+            exit 1
+          fi
+          node --check background.js
+          git archive --format=zip --output="$ARCHIVE_NAME" HEAD manifest.json background.js icons/
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "$ARCHIVE_NAME" --verify-tag \
+            --title "Open in Unwall.app $GITHUB_REF_NAME" --generate-notes

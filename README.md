@@ -1,12 +1,12 @@
-# Open in Unwall
+# Open in Unwall.app
 
-![Unwall logo](icons/unwall-48.png)
+![Unwall.app logo](icons/unwall-48.png)
 
-Click the toolbar button to open the current page in the [Unwall reader](https://unwall.app) in a new tab. This independent extension uses [Unwall’s favicon](https://unwall.app/favicon.svg) for its icons.
+An independent browser extension that opens the current page in a new tab through [Unwall.app](https://unwall.app).
 
 ## Install
 
-Clone this repository or download it from **Code → Download ZIP** and extract it. Use the folder containing `manifest.json`.
+Download the `open-in-unwall-app-*.zip` package from the [latest release](https://github.com/tomups/unwall-extension/releases/latest). Extract it and select the folder containing `manifest.json`. Firefox and Safari can also load the ZIP directly for a temporary install.
 
 | Browser | Installation |
 | --- | --- |
@@ -26,4 +26,4 @@ The shared manifest requires Chromium 121 or later and Firefox 121 or later. If 
 
 ## Use
 
-On an HTTP or HTTPS page, click **Open in Unwall** in the toolbar or extensions menu. The extension uses `activeTab` to read the address when clicked and passes it to Unwall, including its query parameters.
+On an HTTP or HTTPS page, click **Open in Unwall.app** in the toolbar or extensions menu. The extension uses `activeTab` to read the address when clicked and passes it to Unwall.app, including its query parameters.
