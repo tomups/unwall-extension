@@ -4,8 +4,14 @@ on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag
+        required: true
+        type: string
 
-concurrency: release-${{ github.ref }}
+concurrency: release-${{ inputs.tag || github.ref_name }}
 
 jobs:
   release:
@@ -13,17 +19,19 @@ jobs:
     permissions:
       contents: write
     env:
-      ARCHIVE_NAME: open-in-unwall-app-${{ github.ref_name }}.zip
+      RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+      ARCHIVE_NAME: open-in-unwall-app-${{ inputs.tag || github.ref_name }}.zip
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ inputs.tag && format('refs/tags/{0}', inputs.tag) || github.sha }}
           persist-credentials: false
 
       - name: Package extension
         run: |
           version=$(jq -er '.version' manifest.json)
-          if [[ "$GITHUB_REF_NAME" != "v$version" ]]; then
-            echo "::error::Tag $GITHUB_REF_NAME must match manifest version v$version."
+          if [[ "$RELEASE_TAG" != "v$version" ]]; then
+            echo "::error::Tag $RELEASE_TAG must match manifest version v$version."
             exit 1
           fi
           node --check background.js
@@ -33,5 +41,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" "$ARCHIVE_NAME" --verify-tag \
-            --title "Open in Unwall.app $GITHUB_REF_NAME" --generate-notes
+          gh release create "$RELEASE_TAG" "$ARCHIVE_NAME" --verify-tag \
+            --title "Open in Unwall.app $RELEASE_TAG" --generate-notes
