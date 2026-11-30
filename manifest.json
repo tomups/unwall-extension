@@ -1,13 +1,38 @@
 {
   "manifest_version": 3,
   "name": "Open in Unwall",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Open the current page in the Unwall reader.",
   "permissions": ["activeTab"],
+  "icons": {
+    "16": "icons/unwall-16.png",
+    "32": "icons/unwall-32.png",
+    "48": "icons/unwall-48.png",
+    "64": "icons/unwall-64.png",
+    "96": "icons/unwall-96.png",
+    "128": "icons/unwall-128.png",
+    "256": "icons/unwall-256.png",
+    "512": "icons/unwall-512.png"
+  },
   "action": {
-    "default_title": "Open in Unwall"
+    "default_title": "Open in Unwall",
+    "default_icon": {
+      "16": "icons/unwall-16.png",
+      "19": "icons/unwall-19.png",
+      "32": "icons/unwall-32.png",
+      "38": "icons/unwall-38.png",
+      "64": "icons/unwall-64.png"
+    }
   },
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "background.js",
+    "scripts": ["background.js"]
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "@open-in-unwall.tomups",
+      "strict_min_version": "121.0"
+    },
+    "gecko_android": {}
   }
 }
