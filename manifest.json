@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Open in Unwall",
+  "version": "1.0.0",
+  "description": "Open the current page in the Unwall reader.",
+  "permissions": ["activeTab"],
+  "action": {
+    "default_title": "Open in Unwall"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
