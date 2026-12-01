@@ -6,19 +6,21 @@ An independent browser extension that opens the current page in a new tab throug
 
 ## Install
 
-Download the `open-in-unwall-app-*.zip` package from the [latest release](https://github.com/tomups/unwall-extension/releases/latest). Extract it and select the folder containing `manifest.json`. Firefox and Safari can also load the ZIP directly for a temporary install.
+Download the `open-in-unwall-app-*.zip` package from the [latest release](https://github.com/tomups/unwall-extension/releases/latest).
 
 | Browser | Installation |
 | --- | --- |
-| Vivaldi | Open `vivaldi://extensions`, enable **Developer mode**, and choose **Load unpacked**. |
-| Chrome and Chromium | Open `chrome://extensions`, enable **Developer mode**, and choose **Load unpacked**. |
+| Vivaldi | Open `vivaldi://extensions`, enable **Developer mode**, and drag the ZIP from your file manager onto the page. |
+| Chrome and Chromium | Open `chrome://extensions`, enable **Developer mode**, and drag the ZIP from your file manager onto the page. |
 | Brave | Open `brave://extensions`, enable **Developer mode**, and choose **Load unpacked**. |
 | Microsoft Edge | Open `edge://extensions`, enable **Developer mode**, and choose **Load unpacked**. |
 | Opera | Open `opera:extensions`, enable **Developer mode**, and choose **Load unpacked**. |
-| Firefox | Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, and select `manifest.json`. Firefox removes temporary add-ons on restart. |
-| Safari on macOS | Enable **Show features for web developers** in **Safari → Settings → Advanced**. In the **Developer** tab, choose **Add Temporary Extension** and select the extension folder. [Apple’s Safari installation guide](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension) |
+| Firefox | Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, and select the ZIP. Firefox removes temporary add-ons on restart. |
+| Safari on macOS | Enable **Show features for web developers** in **Safari → Settings → Advanced**. In the **Developer** tab, choose **Add Temporary Extension** and select the ZIP. [Apple’s Safari installation guide](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension) |
 
-The shared manifest requires Chromium 121 or later and Firefox 121 or later. If the extension is already installed, use the reload button on its extensions page to pick up the update.
+To use **Load unpacked**, extract the ZIP and select the folder containing `manifest.json`. To update an extension installed this way, replace the files in that folder and click **Reload** on the extensions page.
+
+The shared manifest requires Chromium 121 or later and Firefox 121 or later.
 
 - On Vivaldi for Android, open **Manage Extensions**, enable **Developer mode**, and choose **Load unpacked**. [Vivaldi’s Android guide](https://help.vivaldi.com/android/android-tools/extensions-on-android/)
 - Permanent Firefox installs and standard Firefox for Android installs require a Mozilla-signed package. [Mozilla’s signing guide](https://extensionworkshop.com/documentation/publish/signing-and-distribution-overview/)
