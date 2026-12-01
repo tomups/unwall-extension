@@ -12,8 +12,8 @@ Download the `open-in-unwall-app-*.zip` package from the [latest release](https:
 | --- | --- |
 | Vivaldi | Open `vivaldi://extensions`, enable **Developer mode**, and drag the ZIP from your file manager onto the page. |
 | Chrome and Chromium | Open `chrome://extensions`, enable **Developer mode**, and drag the ZIP from your file manager onto the page. |
-| Brave | Open `brave://extensions`, enable **Developer mode**, and choose **Load unpacked**. |
-| Microsoft Edge | Open `edge://extensions`, enable **Developer mode**, and choose **Load unpacked**. |
+| Brave | Open `brave://extensions`, enable **Developer mode**, and drag the ZIP from your file manager onto the page. |
+| Microsoft Edge | Open `edge://extensions`, enable **Developer mode**, and drag the ZIP from your file manager onto the page. |
 | Opera | Open `opera:extensions`, enable **Developer mode**, and choose **Load unpacked**. |
 | Firefox | Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, and select the ZIP. Firefox removes temporary add-ons on restart. |
 | Safari on macOS | Enable **Show features for web developers** in **Safari → Settings → Advanced**. In the **Developer** tab, choose **Add Temporary Extension** and select the ZIP. [Apple’s Safari installation guide](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension) |
