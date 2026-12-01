@@ -6,7 +6,10 @@ An independent browser extension that opens the current page in a new tab throug
 
 ## Install
 
-Download the `open-in-unwall-app-*.zip` package from the [latest release](https://github.com/tomups/unwall-extension/releases/latest).
+Download the ZIP for your browser from the [latest release](https://github.com/tomups/unwall-extension/releases/latest).
+
+- `open-in-unwall-app-chromium-*.zip` for Vivaldi, Chrome, Chromium, Brave, Edge, and Opera.
+- `open-in-unwall-app-firefox-safari-*.zip` for Firefox and Safari.
 
 | Browser | Installation |
 | --- | --- |
@@ -18,9 +21,9 @@ Download the `open-in-unwall-app-*.zip` package from the [latest release](https:
 | Firefox | Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, and select the ZIP. Firefox removes temporary add-ons on restart. |
 | Safari on macOS | Enable **Show features for web developers** in **Safari → Settings → Advanced**. In the **Developer** tab, choose **Add Temporary Extension** and select the ZIP. [Apple’s Safari installation guide](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension) |
 
-To use **Load unpacked**, extract the ZIP and select the folder containing `manifest.json`. To update an extension installed this way, replace the files in that folder and click **Reload** on the extensions page.
+To use **Load unpacked**, extract the ZIP and select the folder containing `manifest.json`. To update an extension installed this way, replace the files in that folder and click **Reload** on the extensions page. If you installed by dropping the ZIP onto a Chromium browser’s extensions page, remove the old copy before dropping the new ZIP.
 
-The shared manifest requires Chromium 121 or later and Firefox 121 or later.
+The Firefox build requires Firefox 121 or later.
 
 - On Vivaldi for Android, open **Manage Extensions** and enable **Developer mode**. If your device supports dragging files between apps, open your file manager alongside Vivaldi in split screen and drag the ZIP onto the extensions page. You can also choose **Load unpacked**. [Vivaldi’s Android guide](https://help.vivaldi.com/android/android-tools/extensions-on-android/)
 - Permanent Firefox installs and standard Firefox for Android installs require a Mozilla-signed package. [Mozilla’s signing guide](https://extensionworkshop.com/documentation/publish/signing-and-distribution-overview/)

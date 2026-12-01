@@ -20,7 +20,8 @@ jobs:
       contents: write
     env:
       RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
-      ARCHIVE_NAME: open-in-unwall-app-${{ inputs.tag || github.ref_name }}.zip
+      CHROMIUM_ARCHIVE: open-in-unwall-app-chromium-${{ inputs.tag || github.ref_name }}.zip
+      FIREFOX_SAFARI_ARCHIVE: open-in-unwall-app-firefox-safari-${{ inputs.tag || github.ref_name }}.zip
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -28,6 +29,7 @@ jobs:
           persist-credentials: false
 
       - name: Package extension
+        shell: bash
         run: |
           version=$(jq -er '.version' manifest.json)
           if [[ "$RELEASE_TAG" != "v$version" ]]; then
@@ -35,11 +37,16 @@ jobs:
             exit 1
           fi
           node --check background.js
-          git archive --format=zip --output="$ARCHIVE_NAME" HEAD manifest.json background.js icons/
+          git archive --format=zip --output="$CHROMIUM_ARCHIVE" HEAD manifest.json background.js icons/
+
+          staging=$(mktemp -d)
+          git archive HEAD background.js icons/ | tar -x -C "$staging"
+          jq '.background = {scripts: [.background.service_worker]}' manifest.json > "$staging/manifest.json"
+          (cd "$staging" && python3 -m zipfile -c "$GITHUB_WORKSPACE/$FIREFOX_SAFARI_ARCHIVE" manifest.json background.js icons/)
 
       - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$RELEASE_TAG" "$ARCHIVE_NAME" --verify-tag \
+          gh release create "$RELEASE_TAG" "$CHROMIUM_ARCHIVE" "$FIREFOX_SAFARI_ARCHIVE" --verify-tag \
             --title "Open in Unwall.app $RELEASE_TAG" --generate-notes

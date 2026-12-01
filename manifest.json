@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Open in Unwall.app",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Open the current page in the Unwall.app reader.",
   "permissions": ["activeTab"],
   "icons": {
@@ -25,8 +25,7 @@
     }
   },
   "background": {
-    "service_worker": "background.js",
-    "scripts": ["background.js"]
+    "service_worker": "background.js"
   },
   "browser_specific_settings": {
     "gecko": {
