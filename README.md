@@ -10,11 +10,11 @@ Download the `open-in-unwall-app-*.zip` package from the [latest release](https:
 
 | Browser | Installation |
 | --- | --- |
-| Vivaldi | Open `vivaldi://extensions`, enable **Developer mode**, and drag the ZIP from your file manager onto the page. |
+| Vivaldi (desktop) | Open `vivaldi://extensions`, enable **Developer mode**, and drag the ZIP from your file manager onto the page. |
 | Chrome and Chromium | Open `chrome://extensions`, enable **Developer mode**, and drag the ZIP from your file manager onto the page. |
 | Brave | Open `brave://extensions`, enable **Developer mode**, and drag the ZIP from your file manager onto the page. |
 | Microsoft Edge | Open `edge://extensions`, enable **Developer mode**, and drag the ZIP from your file manager onto the page. |
-| Opera | Open `opera:extensions`, enable **Developer mode**, and choose **Load unpacked**. |
+| Opera | Open `opera://extensions`, enable **Developer mode**, and drag the ZIP from your file manager onto the page. |
 | Firefox | Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, and select the ZIP. Firefox removes temporary add-ons on restart. |
 | Safari on macOS | Enable **Show features for web developers** in **Safari → Settings → Advanced**. In the **Developer** tab, choose **Add Temporary Extension** and select the ZIP. [Apple’s Safari installation guide](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension) |
 
@@ -22,7 +22,7 @@ To use **Load unpacked**, extract the ZIP and select the folder containing `mani
 
 The shared manifest requires Chromium 121 or later and Firefox 121 or later.
 
-- On Vivaldi for Android, open **Manage Extensions**, enable **Developer mode**, and choose **Load unpacked**. [Vivaldi’s Android guide](https://help.vivaldi.com/android/android-tools/extensions-on-android/)
+- On Vivaldi for Android, open **Manage Extensions** and enable **Developer mode**. If your device supports dragging files between apps, open your file manager alongside Vivaldi in split screen and drag the ZIP onto the extensions page. You can also choose **Load unpacked**. [Vivaldi’s Android guide](https://help.vivaldi.com/android/android-tools/extensions-on-android/)
 - Permanent Firefox installs and standard Firefox for Android installs require a Mozilla-signed package. [Mozilla’s signing guide](https://extensionworkshop.com/documentation/publish/signing-and-distribution-overview/)
 - Safari on iOS requires packaging the extension with an iOS app. [Apple’s packaging guide](https://developer.apple.com/documentation/safariservices/packaging-a-web-extension-for-safari)
 
