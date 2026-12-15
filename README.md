@@ -2,7 +2,7 @@
 
 ![Unwall.app logo](icons/unwall-48.png)
 
-An independent browser extension that opens the current page in a new tab through [Unwall.app](https://unwall.app).
+An independent browser extension that opens the current page in the same tab through [Unwall.app](https://unwall.app).
 
 ## Install
 

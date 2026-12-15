@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Open in Unwall.app",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Open the current page in the Unwall.app reader.",
   "permissions": ["activeTab"],
   "icons": {
